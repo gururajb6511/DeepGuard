@@ -1,0 +1,20 @@
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# DeepGuard dataset
+dataset/
+
+# Images
+*.jpg
+*.jpeg
+*.png
+
+# Environment variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
