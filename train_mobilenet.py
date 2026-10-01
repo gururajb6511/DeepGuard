@@ -241,3 +241,7 @@ print("Accuracy :", test_accuracy)
 print("Precision:", precision)
 print("Recall   :", recall)
 print("F1 Score :", f1)
+# Save the trained model
+model.save("deepguard_model.keras")
+
+print("Model saved successfully!")
