@@ -1,20 +1,33 @@
 # Python virtual environment
 venv/
+env/
+.env
 
 # Python cache
 __pycache__/
-*.pyc
-
-# DeepGuard dataset
-dataset/
-
-# Images
-*.jpg
-*.jpeg
-*.png
-
-# Environment variables
-.env
-
-# Jupyter
+*.py[cod]
+*$py.class
 .ipynb_checkpoints/
+
+# Raw large dataset folders (79k+ images)
+data/raw/
+dataset/
+test_ai_images/
+
+# Backups & temporary files
+*.backup*
+*.save
+predict_backup.py
+*.log
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/MediTrack/
+frontend/8.py
+frontend/src/*.backup*
+
+# Keep audit reports and frontend assets
+!data/audit/*.png
+!data/audit/*.csv
+!frontend/src/assets/*

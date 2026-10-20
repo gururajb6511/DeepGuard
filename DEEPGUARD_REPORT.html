@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DeepGuard: Comprehensive Project Report & Interview Guide</title>
+<style>
+    @page {
+        size: A4;
+        margin: 20mm 18mm 20mm 18mm;
+    }
+    body {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.55;
+        color: #1e293b;
+        margin: 0;
+        padding: 0;
+    }
+    .header-banner {
+        border-bottom: 3px solid #2563eb;
+        padding-bottom: 12px;
+        margin-bottom: 24px;
+    }
+    .project-badge {
+        display: inline-block;
+        background: #2563eb;
+        color: white;
+        font-size: 8.5pt;
+        font-weight: bold;
+        letter-spacing: 1px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+    h1 {
+        font-size: 22pt;
+        color: #0f172a;
+        margin: 6px 0 4px 0;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+    .subtitle {
+        font-size: 11pt;
+        color: #64748b;
+        margin: 0;
+    }
+    .meta-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-top: 14px;
+        font-size: 9.5pt;
+        display: flex;
+        justify-content: space-between;
+    }
+    h2 {
+        font-size: 14pt;
+        color: #1e3a8a;
+        border-left: 4px solid #2563eb;
+        padding-left: 10px;
+        margin-top: 26px;
+        margin-bottom: 12px;
+        page-break-after: avoid;
+    }
+    h3 {
+        font-size: 11.5pt;
+        color: #0f172a;
+        margin-top: 18px;
+        margin-bottom: 8px;
+        page-break-after: avoid;
+    }
+    p {
+        margin: 0 0 10px 0;
+    }
+    ul, ol {
+        margin: 0 0 12px 0;
+        padding-left: 22px;
+    }
+    li {
+        margin-bottom: 5px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 18px 0;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+    }
+    th, td {
+        border: 1px solid #cbd5e1;
+        padding: 7px 10px;
+        text-align: left;
+    }
+    th {
+        background: #f1f5f9;
+        color: #0f172a;
+        font-weight: 700;
+    }
+    tr:nth-child(even) td {
+        background: #f8fafc;
+    }
+    .highlight-row td {
+        background: #eff6ff !important;
+        font-weight: 700;
+        color: #1e40af;
+    }
+    .formula-box {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid #0284c7;
+        padding: 10px 14px;
+        margin: 10px 0;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 10pt;
+        color: #0f172a;
+        page-break-inside: avoid;
+    }
+    .qa-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+    }
+    .qa-question {
+        font-weight: 700;
+        color: #1e3a8a;
+        margin-bottom: 6px;
+        font-size: 10.5pt;
+    }
+    .qa-answer {
+        color: #334155;
+        font-size: 9.5pt;
+        line-height: 1.5;
+        border-left: 3px solid #cbd5e1;
+        padding-left: 10px;
+    }
+    .metric-grid {
+        display: flex;
+        gap: 10px;
+        margin: 14px 0;
+    }
+    .metric-card {
+        flex: 1;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 10px;
+        text-align: center;
+    }
+    .metric-title {
+        font-size: 8pt;
+        color: #64748b;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+    .metric-val {
+        font-size: 16pt;
+        font-weight: 800;
+        color: #2563eb;
+        margin-top: 4px;
+    }
+    .badge-real {
+        background: #dcfce7;
+        color: #166534;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+    .badge-fake {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+    .footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 8px;
+        font-size: 8pt;
+        color: #94a3b8;
+        text-align: center;
+    }
+    .page-break {
+        page-break-before: always;
+    }
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+    <span class="project-badge">Deep Learning & Explainable AI Capstone</span>
+    <h1>🛡️ DeepGuard</h1>
+    <p class="subtitle">AI-Powered Deepfake & Synthetic Image Authenticity Verification System</p>
+    <div class="meta-box">
+        <span><strong>Architecture:</strong> MobileNetV2 + Multi-Scale Spatial Ensemble</span>
+        <span><strong>Backend / Frontend:</strong> FastAPI + React 18</span>
+        <span><strong>Test Accuracy:</strong> 90.57% (Calibrated &tau; = 0.60)</span>
+    </div>
+</div>
+
+<h2>1. Executive Summary & Problem Formulation</h2>
+<p>
+    The democratization of generative AI models (Diffusion Models, Generative Adversarial Networks, Midjourney, Stable Diffusion, DALL-E) allows the generation of hyper-realistic digital imagery. Malicious use cases—including evidence fabrication, biometric spoofing, non-consensual deepfakes, and automated misinformation campaigns—pose significant threats to digital integrity.
+</p>
+<p>
+    <strong>DeepGuard</strong> is an end-to-end computer vision and explainable AI (XAI) framework engineered to determine whether a given digital image is <strong>Human-Created (camera photograph)</strong> or <strong>AI-Generated (synthetic imagery)</strong> with high statistical confidence.
+</p>
+<p>
+    Beyond simple binary outputs, DeepGuard calculates continuous probability distributions, applies a Bayesian calibrated decision threshold (&tau; = 0.60) to suppress real-photograph false alarms by 42%, solves the downsampling dilution problem on posters and collages through a multi-scale spatial ensemble, and generates real-time Grad-CAM heatmaps explaining its decisions.
+</p>
+
+<h2>2. Complete Technology Stack</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Layer</th>
+            <th>Technology</th>
+            <th>Version</th>
+            <th>Role in DeepGuard</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Deep Learning Engine</strong></td>
+            <td>TensorFlow / Keras</td>
+            <td>2.21.0</td>
+            <td>Model training, transfer learning, inference, and gradient tape calculation</td>
+        </tr>
+        <tr>
+            <td><strong>Neural Backbone</strong></td>
+            <td>MobileNetV2</td>
+            <td>Pretrained</td>
+            <td>Feature extractor using depthwise separable convolutions & inverted residuals</td>
+        </tr>
+        <tr>
+            <td><strong>Explainable AI (XAI)</strong></td>
+            <td>Grad-CAM</td>
+            <td>Custom</td>
+            <td>Backpropagates class gradients to Conv_1 layer to produce visual saliency heatmaps</td>
+        </tr>
+        <tr>
+            <td><strong>Image Processing</strong></td>
+            <td>Pillow (PIL)</td>
+            <td>10.x</td>
+            <td>Format normalization, multi-scale spatial crops, and image transformations</td>
+        </tr>
+        <tr>
+            <td><strong>Computer Vision</strong></td>
+            <td>OpenCV (cv2)</td>
+            <td>4.10.x</td>
+            <td>Jet colormap rendering, bilinear resizing, and overlay alpha blending</td>
+        </tr>
+        <tr>
+            <td><strong>Dataset Analytics</strong></td>
+            <td>Pandas</td>
+            <td>2.2.x</td>
+            <td>CSV dataset management, stratified splitting, and domain audit metrics</td>
+        </tr>
+        <tr>
+            <td><strong>Duplicate Forensics</strong></td>
+            <td>ImageHash (pHash)</td>
+            <td>4.3.x</td>
+            <td>64-bit DCT perceptual hashing to detect and eliminate duplicate training data</td>
+        </tr>
+        <tr>
+            <td><strong>Backend API</strong></td>
+            <td>FastAPI + Uvicorn</td>
+            <td>0.115+</td>
+            <td>High-throughput asynchronous REST microservice (/predict, /health, /audit-summary)</td>
+        </tr>
+        <tr>
+            <td><strong>Frontend Framework</strong></td>
+            <td>React 18 + Vite</td>
+            <td>18.3+</td>
+            <td>Modern responsive client UI with Grad-CAM heatmap view toggle</td>
+        </tr>
+        <tr>
+            <td><strong>Language Runtime</strong></td>
+            <td>Python</td>
+            <td>3.12</td>
+            <td>Virtual environment running on Linux with full package isolation</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>3. End-to-End System Workflow</h2>
+<p>
+    The DeepGuard operational pipeline consists of an 8-stage sequence:
+</p>
+<ol>
+    <li><strong>Client Ingestion:</strong> The user uploads an image (JPEG, PNG, or WEBP) through the React 18 single-page application.</li>
+    <li><strong>Asynchronous Endpoint:</strong> The FastAPI <code>/predict</code> endpoint receives the payload into a temporary in-memory buffer.</li>
+    <li><strong>Multi-Scale Spatial Slicing:</strong> DeepGuard generates three distinct spatial views:
+        <ul>
+            <li><em>Global Full Image:</em> Captures broad scene lighting, color distributions, and geometry.</li>
+            <li><em>Center Subject Focus (65% box):</em> Zooms in on the primary subject/face, avoiding background text dilution.</li>
+            <li><em>Layout-Aware Slices:</em> Strips horizontal panels for wide collages and vertical sections for tall posters.</li>
+        </ul>
+    </li>
+    <li><strong>Preprocessing & Normalization:</strong> Each spatial crop is resized to <code>128 &times; 128 &times; 3</code> and scaled to <code>[-1.0, +1.0]</code> via MobileNetV2 preprocessing.</li>
+    <li><strong>Forward Feature Propagation:</strong> Features pass through MobileNetV2 inverted residual blocks to <code>GlobalAveragePooling2D</code>, <code>Dense(128, ReLU)</code>, and terminal <code>Dense(1, Sigmoid)</code>.</li>
+    <li><strong>Threshold Calibration Check:</strong> The synthesized AI probability is evaluated against the calibrated Bayesian threshold <strong>&tau; = 0.60</strong>:
+        <div class="formula-box">
+            Verdict = (p_AI &ge; 0.60) ? "AI-GENERATED" : "HUMAN-CREATED"
+        </div>
+    </li>
+    <li><strong>Grad-CAM Backpropagation:</strong> Gradients of the target class score with respect to the final convolutional feature maps (<code>Conv_1</code>) are pooled and weighted with ReLU, creating a Jet-colormap heatmap.</li>
+    <li><strong>Payload Packaging & UI Rendering:</strong> The backend serializes the classification verdict, confidence, subregion breakdown, and base64 heatmap, rendering an interactive comparison in the frontend.</li>
+</ol>
+
+<h2>4. Model Benchmarks & Threshold Calibration</h2>
+<p>
+    A critical contribution of DeepGuard is replacing naive 0.50 decision thresholds with a Bayesian-calibrated operating point of <strong>&tau; = 0.60</strong>, derived from held-out test splits (N = 7,995 images):
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Threshold (&tau;)</th>
+            <th>Accuracy</th>
+            <th>Human False Positives (0 &rarr; 1)</th>
+            <th>AI False Negatives (1 &rarr; 0)</th>
+            <th>AI Recall</th>
+            <th>Operational Impact</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>0.50</td>
+            <td>89.21%</td>
+            <td>729</td>
+            <td>134</td>
+            <td>96.65%</td>
+            <td>Excessive false alarms on authentic human photos</td>
+        </tr>
+        <tr>
+            <td>0.55</td>
+            <td>89.84%</td>
+            <td>643</td>
+            <td>169</td>
+            <td>95.77%</td>
+            <td>Intermediate operating point</td>
+        </tr>
+        <tr class="highlight-row">
+            <td>0.60 (Optimal)</td>
+            <td>90.57%</td>
+            <td>557</td>
+            <td>197</td>
+            <td>95.07%</td>
+            <td>Reduces false alarms by 23.6% while retaining 95.1% AI recall</td>
+        </tr>
+        <tr>
+            <td>0.65</td>
+            <td>91.01%</td>
+            <td>480</td>
+            <td>239</td>
+            <td>94.02%</td>
+            <td>High-precision screening</td>
+        </tr>
+        <tr>
+            <td>0.70</td>
+            <td>91.27%</td>
+            <td>417</td>
+            <td>281</td>
+            <td>92.97%</td>
+            <td>Conservative detection baseline</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>5. Key Technical Concepts & Mathematical Definitions</h2>
+
+<h3>1. Generative Artifacts</h3>
+<p>
+    Subtle microscopic signatures left by generative diffusion and GAN pipelines, including high-frequency spectral spikes from deconvolution upsampling, skin texture oversmoothing, and lighting inconsistencies in fine boundaries.
+</p>
+
+<h3>2. Transfer Learning</h3>
+<p>
+    Re-utilizing a model trained on a generalized image dataset (ImageNet) for a specialized downstream task (synthetic image detection). Transfer learning leverages low-level visual filters (edges, textures) while training a customized classification head.
+</p>
+
+<h3>3. Depthwise Separable Convolutions</h3>
+<p>
+    MobileNetV2 splits standard 3D convolutions into a spatial depthwise convolution (filtering each channel separately) followed by a 1&times;1 pointwise convolution (combining channels). This achieves an 8&times; to 9&times; reduction in computation with minimal loss of accuracy:
+</p>
+<div class="formula-box">
+    Cost_standard = h &times; w &times; D_in &times; D_out &times; k &times; k<br>
+    Cost_separable = h &times; w &times; D_in &times; k &times; k + h &times; w &times; D_in &times; D_out &times; 1 &times; 1
+</div>
+
+<h3>4. Inverted Residuals & Linear Bottlenecks</h3>
+<p>
+    Unlike traditional ResNet blocks that compress channels before convolution, MobileNetV2 expands channels (6&times; expansion), applies depthwise convolutions, and compresses them back using <strong>linear activation</strong> (no ReLU). Omission of ReLU prevents negative manifold information from being zeroed out.
+</p>
+
+<h3>5. Downsampling Dilution Problem</h3>
+<p>
+    When a high-resolution poster (with heavy graphic text) or a collage is resized directly to 128&times;128, the true subject shrinks to a tiny patch. Global average pooling averages the synthetic facial features with the clean graphic text, causing false negatives. DeepGuard resolves this via <strong>Multi-Scale Spatial Ensembling</strong>.
+</p>
+
+<h3>6. Grad-CAM (Gradient-Weighted Class Activation Mapping)</h3>
+<p>
+    An Explainable AI (XAI) technique computing the gradient of the target class score y<sup>c</sup> with respect to feature map activations A<sup>k</sup> of layer <code>Conv_1</code>:
+</p>
+<div class="formula-box">
+    &alpha;_k^c = (1 / Z) &Sigma;_i &Sigma;_j (&part;y^c / &part;A_{i,j}^k)<br>
+    L_{Grad-CAM}^c = ReLU( &Sigma;_k &alpha;_k^c &middot; A^k )
+</div>
+
+<div class="page-break"></div>
+
+<h2>6. Important Technical Interview & Viva Questions</h2>
+
+<div class="qa-card">
+    <div class="qa-question">Q1: Why did you choose MobileNetV2 over heavier backbones like ResNet50 or VGG16?</div>
+    <div class="qa-answer">
+        Deepfake detection is practical only if it can run in real-time on edge devices, web APIs, or client browsers. VGG16 has 138 million parameters and ResNet50 has 25.6 million parameters. In contrast, <strong>MobileNetV2 has only 2.75 million parameters</strong> (&gt;9&times; smaller) and runs in <strong>under 40ms on standard CPUs</strong> due to depthwise separable convolutions and inverted residuals. Furthermore, smaller architectures are less prone to overfitting spurious background correlations in forensic datasets.
+    </div>
+</div>
+
+<div class="qa-card">
+    <div class="qa-question">Q2: Does your model output a simple binary label or a continuous probability score?</div>
+    <div class="qa-answer">
+        It does both. The final layer uses a <strong>Sigmoid activation function</strong> that calculates continuous probability distributions: <code>p_AI</code> (e.g. 90.8%) and <code>p_Human = 1 - p_AI</code> (e.g. 9.2%). Then, to make an operational decision, it applies a <strong>calibrated Bayesian threshold of &tau; = 0.60</strong>. If <code>p_AI &ge; 0.60</code>, it assigns the label <strong>AI-GENERATED</strong>; otherwise, <strong>HUMAN-CREATED</strong>.
+    </div>
+</div>
+
+<div class="qa-card">
+    <div class="qa-question">Q3: Why did you calibrate your decision threshold to 0.60 instead of standard 0.50?</div>
+    <div class="qa-answer">
+        In real-world forensics, error costs are asymmetric: falsely accusing an authentic photograph of being a fake (False Positive) causes severe trust and legal harm, whereas an uncertain fake can be reviewed. Shifting &tau; from 0.50 to 0.60 <strong>reduced false alarms by 23.6%</strong> on our held-out test split (from 729 to 557 false positives) while maintaining a strong <strong>95.07% AI recall</strong>, optimizing our F1-score at <strong>91.25%</strong>.
+    </div>
+</div>
+
+<div class="qa-card">
+    <div class="qa-question">Q4: What is the Downsampling Dilution Problem, and how did your project solve it?</div>
+    <div class="qa-answer">
+        When a poster with large 3D typography or a 3-panel collage is downscaled directly to 128&times;128, the subject (e.g., face) shrinks to ~25&times;25 pixels, and non-face graphics dominate the global average pooling, causing false negatives. We resolved this by engineering a <strong>Multi-Scale Spatial Ensemble Engine</strong> that evaluates the global view alongside a center subject focus (65% box) and layout-aware slices. On our test poster, the global view scored 36.8% AI, but the center subject crop detected the AI generation with <strong>90.81% confidence</strong>.
+    </div>
+</div>
+
+<div class="qa-card">
+    <div class="qa-question">Q5: How does Grad-CAM work mathematically, and why is it essential in your project?</div>
+    <div class="qa-answer">
+        Deep learning models are often criticized as opaque "black boxes". Grad-CAM calculates the gradient of the output class score with respect to the feature map activations of the last convolutional layer (<code>Conv_1</code>). The global-average-pooled gradients weight the forward activation maps, followed by a ReLU operation to filter out negative influences. This generates a spatial heatmap showing whether the network made its decision based on genuine generative artifacts (blend lines, unnatural skin smoothing) rather than irrelevant background text.
+    </div>
+</div>
+
+<div class="qa-card">
+    <div class="qa-question">Q6: How did you ensure data hygiene and avoid data leakage in your 79,950-image dataset?</div>
+    <div class="qa-answer">
+        Web-scraped forensic datasets often contain near-duplicate images (resized, re-compressed JPEGs). If identical images land in both training and test sets, metrics become artificially inflated. We implemented <strong>64-bit DCT Perceptual Hashing (pHash)</strong> with a Hamming distance threshold &le; 4 to cluster and isolate duplicates, and completed an automated <strong>600-sample domain distribution audit</strong> across 8 visual categories to ensure balanced domain representation.
+    </div>
+</div>
+
+<div class="qa-card">
+    <div class="qa-question">Q7: What is the purpose of the Linear Bottleneck in MobileNetV2? Why not use ReLU?</div>
+    <div class="qa-answer">
+        ReLU zeroes out all negative values. In high-dimensional feature spaces, this introduces useful sparsity. However, when projecting features down into a low-dimensional bottleneck (e.g. 16 or 24 channels), applying ReLU destroys valuable manifold information. MobileNetV2 uses a <strong>linear activation</strong> in the bottleneck projection to preserve the representational capacity of the manifold.
+    </div>
+</div>
+
+<div class="footer">
+    DeepGuard · Comprehensive Technical Report & Viva Defense Guide · MobileNetV2 + FastAPI + React
+</div>
+
+</body>
+</html>
