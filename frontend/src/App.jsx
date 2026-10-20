@@ -429,40 +429,144 @@ function App() {
                                             </div>
                                         </div>
 
-                                        <div className="threshold-indicator">
-                                            <span>Decision Threshold</span>
-                                            <strong>τ = {result.threshold || 0.60}</strong>
+                                        <div className="verdict-right-stats">
+                                            <div className="verdict-stat-card confidence-highlight">
+                                                <span className="stat-label">CONFIDENCE</span>
+                                                <strong className="stat-value">{(result.confidence * 100).toFixed(1)}%</strong>
+                                            </div>
+                                            <div className="threshold-indicator">
+                                                <span>Decision Threshold</span>
+                                                <strong>τ = {result.threshold || 0.60}</strong>
+                                            </div>
                                         </div>
                                     </div>
 
                                     {/* Confidence & Dual Bar Meter */}
                                     <div className="meter-card">
                                         <div className="meter-header">
-                                            <span>Probability Distribution</span>
-                                            <span className="meter-confidence">
-                                                Confidence: {(result.confidence * 100).toFixed(1)}%
-                                            </span>
-                                        </div>
-                                        <div className="dual-progress-bar">
-                                            <div
-                                                className="bar-ai"
-                                                style={{ width: `${result.ai_generated_probability * 100}%` }}
-                                            />
-                                            <div
-                                                className="bar-human"
-                                                style={{ width: `${result.human_probability * 100}%` }}
-                                            />
-                                        </div>
-                                        <div className="meter-legend">
-                                            <div className="legend-item ai">
-                                                <span className="legend-dot" />
-                                                <span>AI Synthetic Score:</span>
-                                                <strong>{(result.ai_generated_probability * 100).toFixed(2)}%</strong>
+                                            <div className="meter-title-wrap">
+                                                <span className="meter-badge-icon">📊</span>
+                                                <div>
+                                                    <span className="meter-title">Classification Confidence & Distribution</span>
+                                                    <span className="meter-subtitle">Spatial ensemble distribution vs. calibrated decision boundary</span>
+                                                </div>
                                             </div>
-                                            <div className="legend-item human">
-                                                <span className="legend-dot" />
-                                                <span>Human Camera Score:</span>
-                                                <strong>{(result.human_probability * 100).toFixed(2)}%</strong>
+                                            <div className="meter-confidence-pill">
+                                                <span className="pill-prefix">Model Confidence:</span>
+                                                <strong className="pill-pct">{(result.confidence * 100).toFixed(2)}%</strong>
+                                                <span className={`pill-badge ${
+                                                    result.confidence >= 0.85 ? 'badge-high' : result.confidence >= 0.70 ? 'badge-med' : 'badge-low'
+                                                }`}>
+                                                    {result.confidence >= 0.85 ? 'HIGH CERTAINTY' : result.confidence >= 0.70 ? 'MODERATE' : 'BORDERLINE'}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        {/* Dual Progress Bar Container with Aligned Labels & Values */}
+                                        <div className="bar-wrapper">
+                                            <div className="bar-top-labels">
+                                                <div className="bar-stat-chip chip-ai">
+                                                    <span className="chip-dot"></span>
+                                                    <span className="chip-name">AI Synthetic:</span>
+                                                    <strong className="chip-value">{(result.ai_generated_probability * 100).toFixed(2)}%</strong>
+                                                </div>
+                                                <div className="bar-stat-chip chip-threshold">
+                                                    <span>Boundary: <strong>τ = {(result.threshold || 0.60).toFixed(2)}</strong></span>
+                                                </div>
+                                                <div className="bar-stat-chip chip-human">
+                                                    <strong className="chip-value">{(result.human_probability * 100).toFixed(2)}%</strong>
+                                                    <span className="chip-name">:Human Camera</span>
+                                                    <span className="chip-dot"></span>
+                                                </div>
+                                            </div>
+
+                                            {/* Progress Bar with Embedded Values & Threshold Pin */}
+                                            <div className="dual-progress-bar">
+                                                <div
+                                                    className="bar-ai"
+                                                    style={{ width: `${Math.max(result.ai_generated_probability * 100, 0)}%` }}
+                                                    title={`AI Score: ${(result.ai_generated_probability * 100).toFixed(2)}%`}
+                                                >
+                                                    {result.ai_generated_probability >= 0.14 ? (
+                                                        <span className="bar-inner-text">
+                                                            🤖 {(result.ai_generated_probability * 100).toFixed(1)}% AI
+                                                        </span>
+                                                    ) : result.ai_generated_probability >= 0.08 ? (
+                                                        <span className="bar-inner-text">
+                                                            {(result.ai_generated_probability * 100).toFixed(0)}%
+                                                        </span>
+                                                    ) : null}
+                                                </div>
+                                                <div
+                                                    className="bar-human"
+                                                    style={{ width: `${Math.max(result.human_probability * 100, 0)}%` }}
+                                                    title={`Human Score: ${(result.human_probability * 100).toFixed(2)}%`}
+                                                >
+                                                    {result.human_probability >= 0.14 ? (
+                                                        <span className="bar-inner-text">
+                                                            📷 {(result.human_probability * 100).toFixed(1)}% Human
+                                                        </span>
+                                                    ) : result.human_probability >= 0.08 ? (
+                                                        <span className="bar-inner-text">
+                                                            {(result.human_probability * 100).toFixed(0)}%
+                                                        </span>
+                                                    ) : null}
+                                                </div>
+
+                                                {/* Threshold Guide Pin */}
+                                                <div
+                                                    className="threshold-guide-line"
+                                                    style={{ left: `${(result.threshold || 0.60) * 100}%` }}
+                                                    title={`Decision Cutoff τ = ${(result.threshold || 0.60).toFixed(2)}`}
+                                                >
+                                                    <div className="guide-pin-tag">τ = {result.threshold || 0.60}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Quantitative Metric Badges */}
+                                        <div className="meter-stats-grid">
+                                            <div className="stat-metric-card stat-confidence">
+                                                <div className="stat-metric-header">
+                                                    <span className="metric-icon">🎯</span>
+                                                    <span className="metric-label">Decision Confidence</span>
+                                                </div>
+                                                <div className="metric-value">{(result.confidence * 100).toFixed(2)}%</div>
+                                                <div className="metric-desc">Certainty in chosen verdict</div>
+                                            </div>
+
+                                            <div className="stat-metric-card stat-ai">
+                                                <div className="stat-metric-header">
+                                                    <span className="metric-icon">🤖</span>
+                                                    <span className="metric-label">AI Synthetic Probability</span>
+                                                </div>
+                                                <div className="metric-value">{(result.ai_generated_probability * 100).toFixed(2)}%</div>
+                                                <div className="metric-desc">Generative artifact score</div>
+                                            </div>
+
+                                            <div className="stat-metric-card stat-human">
+                                                <div className="stat-metric-header">
+                                                    <span className="metric-icon">📷</span>
+                                                    <span className="metric-label">Human Authenticity</span>
+                                                </div>
+                                                <div className="metric-value">{(result.human_probability * 100).toFixed(2)}%</div>
+                                                <div className="metric-desc">Sensor & optical consistency</div>
+                                            </div>
+
+                                            <div className="stat-metric-card stat-margin">
+                                                <div className="stat-metric-header">
+                                                    <span className="metric-icon">⚖️</span>
+                                                    <span className="metric-label">Threshold Clearance</span>
+                                                </div>
+                                                <div className={`metric-value ${
+                                                    result.ai_generated_probability >= (result.threshold || 0.60)
+                                                        ? 'text-rose'
+                                                        : 'text-emerald'
+                                                }`}>
+                                                    {result.ai_generated_probability >= (result.threshold || 0.60) ? '+' : '-'}
+                                                    {Math.abs((result.ai_generated_probability - (result.threshold || 0.60)) * 100).toFixed(2)}%
+                                                </div>
+                                                <div className="metric-desc">Margin relative to τ = {(result.threshold || 0.60).toFixed(2)}</div>
                                             </div>
                                         </div>
                                     </div>

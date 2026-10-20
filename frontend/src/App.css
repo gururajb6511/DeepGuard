@@ -698,6 +698,43 @@ button, input {
     color: #34d399;
 }
 
+.verdict-right-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.verdict-stat-card {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 16px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.verdict-stat-card.confidence-highlight {
+    border-color: rgba(6, 182, 212, 0.4);
+    box-shadow: 0 0 16px rgba(6, 182, 212, 0.15);
+}
+
+.verdict-stat-card .stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+}
+
+.verdict-stat-card .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
 .threshold-indicator {
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -721,78 +758,330 @@ button, input {
 
 /* Meter Card */
 .meter-card {
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 14px;
-    padding: 18px;
-    margin: 20px 0;
+    background: rgba(10, 15, 30, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 24px 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .meter-header {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.meter-confidence {
-    color: var(--accent-blue);
-    font-family: 'JetBrains Mono', monospace;
-}
-
-.dual-progress-bar {
-    display: flex;
-    height: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 14px;
-}
-
-.bar-ai {
-    background: linear-gradient(90deg, #f43f5e, #fb7185);
-    transition: width 0.6s ease;
-}
-
-.bar-human {
-    background: linear-gradient(90deg, #34d399, #10b981);
-    transition: width 0.6s ease;
-}
-
-.meter-legend {
-    display: flex;
-    justify-content: space-between;
+    align-items: center;
     gap: 16px;
     flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.meter-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.meter-badge-icon {
+    font-size: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.meter-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #f1f5f9;
+    letter-spacing: -0.2px;
+}
+
+.meter-subtitle {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.meter-confidence-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    padding: 6px 14px;
+    border-radius: 12px;
+}
+
+.pill-prefix {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.pill-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent-cyan);
+}
+
+.pill-badge {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.badge-high {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.badge-med {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+.badge-low {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+/* Dual Progress Bar Wrapper */
+.bar-wrapper {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.bar-top-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
     font-size: 12px;
 }
 
-.legend-item {
+.bar-stat-chip {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    font-size: 12px;
 }
 
-.legend-dot {
+.chip-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
 }
 
-.legend-item.ai .legend-dot {
+.chip-ai {
+    color: #fb7185;
+}
+
+.chip-ai .chip-dot {
     background: #f43f5e;
     box-shadow: 0 0 8px #f43f5e;
 }
 
-.legend-item.human .legend-dot {
+.chip-ai .chip-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 14px;
+    color: #fda4af;
+}
+
+.chip-threshold {
+    color: var(--text-muted);
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.chip-threshold strong {
+    font-family: 'JetBrains Mono', monospace;
+    color: #e2e8f0;
+}
+
+.chip-human {
+    color: #34d399;
+}
+
+.chip-human .chip-dot {
     background: #10b981;
     box-shadow: 0 0 8px #10b981;
 }
 
-.legend-item strong {
+.chip-human .chip-value {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-weight: 800;
+    font-size: 14px;
+    color: #6ee7b7;
+}
+
+/* Dual Progress Bar Track */
+.dual-progress-bar {
+    position: relative;
+    display: flex;
+    height: 36px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 0, 0, 0.3);
+}
+
+.bar-ai {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #e11d48, #f43f5e, #fb7185);
+    box-shadow: 0 0 16px rgba(244, 63, 94, 0.5);
+    transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.bar-human {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #059669, #10b981, #34d399);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.5);
+    transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.bar-inner-text {
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    padding: 0 8px;
+    user-select: none;
+}
+
+/* Threshold Guideline & Pin */
+.threshold-guide-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 16px var(--accent-cyan);
+    z-index: 10;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.guide-pin-tag {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Quantitative Metric Cards Grid */
+.meter-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.stat-metric-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-metric-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.stat-metric-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.metric-icon {
+    font-size: 14px;
+}
+
+.metric-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.stat-metric-card .metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 2px;
+}
+
+.stat-confidence .metric-value {
+    color: var(--accent-cyan);
+    text-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+}
+
+.stat-ai .metric-value {
+    color: #fb7185;
+    text-shadow: 0 0 12px rgba(244, 63, 94, 0.3);
+}
+
+.stat-human .metric-value {
+    color: #34d399;
+    text-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+}
+
+.text-rose {
+    color: #fb7185;
+    text-shadow: 0 0 12px rgba(244, 63, 94, 0.3);
+}
+
+.text-emerald {
+    color: #34d399;
+    text-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+}
+
+.metric-desc {
+    font-size: 10px;
+    color: var(--text-muted);
+    opacity: 0.8;
 }
 
 /* Subregions Grid */
